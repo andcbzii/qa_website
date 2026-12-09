@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MySite</title>
-  <meta name="description" content="A simple website deployed on Vercel via GitHub." />
+  <title>Animal Facts</title>
+  <meta name="description" content="Quick facts about 24 remarkable animals, plus a 10-question quiz to test what you learned." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234B4DFF'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,6 +33,10 @@
   --accent: #4b4dff;
   --on-accent: #ffffff;
   --tint: #e9eaff;
+  --good: #0f7a55;
+  --good-bg: #dff5ec;
+  --bad: #c0283f;
+  --bad-bg: #fde6ea;
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -48,6 +52,10 @@
   --accent: #8284ff;
   --on-accent: #0e1016;
   --tint: #1d1f3d;
+  --good: #4fd1a1;
+  --good-bg: #12332a;
+  --bad: #ff7a8c;
+  --bad-bg: #3a1620;
   color-scheme: dark;
 }
 
@@ -74,6 +82,7 @@ h1, h2, h3 {
 }
 
 a { color: inherit; }
+button { font: inherit; color: inherit; }
 
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -83,6 +92,15 @@ a { color: inherit; }
 .container {
   width: min(1120px, 100% - 3rem);
   margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ---------- Nav ---------- */
@@ -169,9 +187,8 @@ a { color: inherit; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(4.5rem, 11vw, 9rem) 0 clamp(4rem, 8vw, 7rem);
   margin-top: -66px;
-  padding-top: calc(clamp(4.5rem, 11vw, 9rem) + 66px);
+  padding: calc(clamp(4.5rem, 11vw, 9rem) + 66px) 0 clamp(3rem, 6vw, 5rem);
 }
 
 .hero::before {
@@ -189,7 +206,7 @@ a { color: inherit; }
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
   font-weight: 800;
   letter-spacing: -0.035em;
 }
@@ -229,10 +246,13 @@ a { color: inherit; }
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 0.9rem 1.7rem;
+  border: 0;
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: transform 0.15s, filter 0.15s, border-color 0.15s;
 }
 
@@ -258,131 +278,435 @@ a { color: inherit; }
   padding: clamp(3.5rem, 8vw, 6.5rem) 0;
 }
 
+.section-tight {
+  padding: clamp(0.5rem, 2vw, 1.25rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+
 .section-title {
   font-size: clamp(2rem, 4.5vw, 3.25rem);
   font-weight: 700;
 }
 
-.section-head { margin-bottom: 2.5rem; }
-
-/* About */
-.about {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 1.5rem 4rem;
-  align-items: start;
-}
-
-.about-text {
-  max-width: 36ch;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-/* Features */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  min-height: 250px;
-  padding: 1.75rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  transition: transform 0.2s;
-}
-
-.tile:hover { transform: translateY(-3px); }
-
-.tile-wide { grid-column: span 2; }
-
-.tile h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.7rem;
-  font-weight: 700;
-}
-
-.tile p {
-  max-width: 36ch;
-  color: var(--muted);
-}
-
-.tile-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--tint);
-  color: var(--accent);
-}
-
-.tile-accent {
-  background: var(--accent);
-  border-color: transparent;
-  color: var(--on-accent);
-}
-
-.tile-accent p { color: inherit; opacity: 0.88; }
-
-.tile-ink {
-  background: var(--ink);
-  border-color: transparent;
-  color: var(--paper);
-}
-
-.tile-ink p { color: inherit; opacity: 0.78; }
-
-.tile-accent .tile-icon,
-.tile-ink .tile-icon {
-  background: color-mix(in srgb, currentColor 16%, transparent);
-  color: inherit;
-}
-
-/* Contact */
-.contact {
-  padding: clamp(2.5rem, 6vw, 5rem);
-  background: var(--tint);
-  border-radius: 32px;
-}
-
-.contact h2 {
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.contact p {
-  max-width: 44ch;
-  margin-top: 1rem;
+.section-intro {
+  max-width: 52ch;
+  margin-top: 0.75rem;
   color: var(--muted);
   font-size: 1.1rem;
 }
 
-.contact-mail {
-  display: inline-block;
-  margin-top: 1.75rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.3rem, 3.4vw, 2.2rem);
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
+/* ---------- Did you know ---------- */
+.fact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.contact-mail:hover { text-decoration-thickness: 4px; }
+.fact h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.fact-text {
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.fact-animal {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+.fact-more {
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.fact .btn {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+[data-theme="dark"] .fact .btn {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+}
+
+/* ---------- Animals ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.chip:hover { border-color: var(--ink); }
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.search {
+  width: min(100%, 260px);
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search::placeholder { color: var(--muted); }
+
+.result-count {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.animal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.card-type {
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card-name {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card-stat {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.card-stat-label {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.empty {
+  padding: 2rem;
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Pop-up ---------- */
+.modal {
+  width: min(580px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.modal::backdrop {
+  background: rgb(10 12 20 / 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.modal-body { padding: clamp(1.5rem, 4vw, 2.25rem); }
+
+.modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.modal-close:hover { background: var(--tint); }
+
+.modal-name {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.modal-habitat {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.modal-stat {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 20px;
+  background: var(--tint);
+}
+
+.modal-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.modal-stat span { color: var(--muted); }
+
+.modal-facts {
+  margin: 1.5rem 0 0 1.2rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.modal-facts li::marker { color: var(--accent); }
+
+/* ---------- Quiz ---------- */
+.quiz {
+  max-width: 760px;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 32px;
+  background: var(--tint);
+}
+
+.quiz-lead {
+  max-width: 40ch;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.quiz-best { margin-top: 1rem; font-weight: 600; }
+
+.quiz .btn { margin-top: 1.75rem; }
+
+.quiz-start h3,
+.quiz-result h3 {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quiz-bar {
+  height: 8px;
+  margin: 0.75rem 0 1.75rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.quiz-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.quiz-q {
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.quiz-q:focus { outline: none; }
+
+.options {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+
+.opt:disabled {
+  cursor: default;
+  color: var(--ink);
+}
+
+.opt-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.opt.is-correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+.opt.is-correct .opt-mark {
+  background: var(--good);
+  color: var(--surface);
+}
+
+.opt.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.opt.is-wrong .opt-mark {
+  background: var(--bad);
+  color: var(--surface);
+}
+
+.opt.is-dim { opacity: 0.55; }
+
+.feedback {
+  min-height: 3.2em;
+  margin-top: 1.25rem;
+}
+
+.feedback strong { display: block; font-size: 1.05rem; }
+.feedback span { color: var(--muted); }
+
+.quiz-score {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 
 /* ---------- Footer ---------- */
 .footer {
@@ -402,19 +726,17 @@ a { color: inherit; }
 .footer a:hover { color: var(--ink); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 820px) {
-  .about { grid-template-columns: 1fr; }
-  .bento { grid-template-columns: 1fr 1fr; }
-  .tile-wide { grid-column: span 2; }
+@media (max-width: 720px) {
+  .fact { grid-template-columns: 1fr; align-items: start; }
 }
 
 @media (max-width: 560px) {
   .container { width: min(1120px, 100% - 2rem); }
   .nav-inner { padding-left: 1.1rem; }
   .nav-links a:not(.nav-cta) { display: none; }
-  .bento { grid-template-columns: 1fr; }
-  .tile-wide { grid-column: auto; }
-  .tile { min-height: 200px; }
+  .search { width: 100%; }
+  .animal-card { min-height: 220px; }
+  .quiz-actions .btn { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -424,17 +746,16 @@ a { color: inherit; }
     transition: none !important;
   }
 }
-</style>
+  </style>
 </head>
 <body>
   <header class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="#home" class="logo">MySite</a>
+        <a href="#home" class="logo">Animal Facts</a>
         <nav class="nav-links" aria-label="Main">
-          <a href="#about">About</a>
-          <a href="#features">Features</a>
-          <a href="#contact" class="nav-cta">Contact</a>
+          <a href="#animals">Animals</a>
+          <a href="#quiz" class="nav-cta">Take the quiz</a>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
             <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
             <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -448,83 +769,61 @@ a { color: inherit; }
     <section id="home" class="hero">
       <div class="container">
         <h1>
-          <span>A simple website,</span>
-          <span>live in minutes.</span>
+          <span id="hero-title">Meet 24 remarkable animals.</span>
+          <span>Then test what stuck.</span>
         </h1>
         <p class="hero-lead">
-          Push your code to GitHub and Vercel publishes it. Change the text,
-          add your own pages, and keep building from here.
+          Read quick facts about each animal, then take a 10-question quiz
+          to see how much you remember.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Get in touch</a>
-          <a href="#features" class="btn btn-ghost">See features</a>
+          <a href="#animals" class="btn btn-primary">Explore animals</a>
+          <a href="#quiz" class="btn btn-ghost">Take the quiz</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="container about">
-        <h2 class="section-title">About</h2>
-        <p class="about-text">
-          Replace this with a few sentences about you, your project, or your
-          business. Say who it is for and what they get.
-        </p>
-      </div>
-    </section>
-
-    <section id="features" class="section">
+    <section class="section-tight" aria-labelledby="fact-title">
       <div class="container">
-        <h2 class="section-title section-head">Features</h2>
-        <div class="bento">
-          <article class="tile tile-wide tile-accent">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-            </span>
-            <div>
-              <h3>Fast</h3>
-              <p>Static files served from Vercel's global edge network, so pages load quickly everywhere.</p>
-            </div>
-          </article>
-
-          <article class="tile">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.2L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.2L21 16"/><path d="M16 16h5v5"/></svg>
-            </span>
-            <div>
-              <h3>Auto-deploy</h3>
-              <p>Every push to GitHub publishes a fresh version.</p>
-            </div>
-          </article>
-
-          <article class="tile">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-            </span>
-            <div>
-              <h3>Responsive</h3>
-              <p>Reads well on phones, tablets, and desktops.</p>
-            </div>
-          </article>
-
-          <article class="tile tile-wide tile-ink">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            </span>
-            <div>
-              <h3>Dark mode</h3>
-              <p>Follows each visitor's system setting, with a toggle in the menu bar.</p>
-            </div>
-          </article>
+        <div class="fact">
+          <div>
+            <h2 id="fact-title">Did you know?</h2>
+            <p class="fact-text" aria-live="polite"><strong class="fact-animal" id="fact-animal">Octopus</strong><span id="fact-text">An octopus has three hearts.</span></p>
+            <button class="fact-more" id="fact-more" type="button">Read more about the octopus</button>
+          </div>
+          <button class="btn" id="fact-next" type="button">Show another fact</button>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="animals" class="section">
       <div class="container">
-        <div class="contact">
-          <h2>Let's talk</h2>
-          <p>Have a question or an idea? Send a message and we'll reply soon.</p>
-          <a class="contact-mail" href="mailto:you@example.com">you@example.com</a>
+        <h2 class="section-title">Animals</h2>
+        <p class="section-intro">Pick an animal to see its facts. Filter by group or search by name.</p>
+
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Filter by group">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="mammals" aria-pressed="false">Mammals</button>
+            <button class="chip" type="button" data-filter="birds" aria-pressed="false">Birds</button>
+            <button class="chip" type="button" data-filter="other" aria-pressed="false">Other</button>
+          </div>
+          <label class="sr-only" for="search">Search animals by name</label>
+          <input class="search" id="search" type="search" placeholder="Search by name" autocomplete="off" />
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <ul class="animal-grid" id="animal-grid"></ul>
+        <p class="empty" id="empty" hidden>No animals match that search. Try another name or choose a different group.</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="container">
+        <h2 class="section-title">Quiz</h2>
+        <p class="section-intro">Ten questions, drawn from the facts above. You'll see the right answer after each one.</p>
+        <div class="quiz" id="quiz-body">
+          <noscript>The quiz needs JavaScript. Turn it on in your browser to play.</noscript>
         </div>
       </div>
     </section>
@@ -532,39 +831,684 @@ a { color: inherit; }
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> MySite. All rights reserved.</p>
+      <p>&copy; <span id="year"></span> Animal Facts. All rights reserved.</p>
       <a href="#home">Back to top</a>
     </div>
   </footer>
 
+  <dialog class="modal" id="modal" aria-labelledby="modal-name">
+    <div class="modal-body">
+      <div class="modal-top">
+        <span class="card-type" id="modal-type"></span>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h3 class="modal-name" id="modal-name"></h3>
+      <p class="modal-habitat" id="modal-habitat"></p>
+      <div class="modal-stat">
+        <strong id="modal-stat"></strong>
+        <span id="modal-stat-label"></span>
+      </div>
+      <ul class="modal-facts" id="modal-facts"></ul>
+    </div>
+  </dialog>
+
   <script>
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+"use strict";
 
-// Dark mode toggle. The starting theme is set in <head> before first paint.
+/* ---------- Data ---------- */
+const ANIMALS = [
+  {
+    id: "elephant", name: "African elephant", group: "Mammal",
+    habitat: "Savanna and forest, Africa",
+    stat: "22 months", statLabel: "of pregnancy, the longest of any land mammal",
+    facts: [
+      "The largest living land animal. Big males can weigh around 6 tonnes.",
+      "A pregnancy lasts about 22 months, the longest of any land mammal.",
+      "Elephants talk in low rumbles, some too deep for people to hear, that can carry for kilometres.",
+      "The trunk smells, grabs, and drinks, and it can work as a snorkel when swimming."
+    ]
+  },
+  {
+    id: "octopus", name: "Octopus", group: "Mollusc",
+    habitat: "Oceans worldwide",
+    stat: "3 hearts", statLabel: "two for the gills, one for the body",
+    facts: [
+      "An octopus has three hearts. Two pump blood through the gills and one pumps it around the rest of the body.",
+      "Its blood is blue because it carries oxygen with a copper-based molecule instead of iron.",
+      "With no bones, it can squeeze through any gap larger than its hard beak.",
+      "It can change its skin color and texture in a fraction of a second."
+    ]
+  },
+  {
+    id: "cheetah", name: "Cheetah", group: "Mammal",
+    habitat: "Grasslands and open country, mostly Africa",
+    stat: "~100 km/h", statLabel: "top speed, the fastest on land",
+    facts: [
+      "A cheetah reaches about 100 km/h (60 mph) in short sprints, making it the fastest land animal.",
+      "Most chases last less than a minute, because sprinting burns energy fast.",
+      "It can't roar. It purrs and chirps instead.",
+      "Dark \"tear lines\" run from each eye to the mouth and are thought to cut sun glare."
+    ]
+  },
+  {
+    id: "blue-whale", name: "Blue whale", group: "Mammal",
+    habitat: "Oceans worldwide",
+    stat: "30 m", statLabel: "long, the largest animal ever known",
+    facts: [
+      "The blue whale is the largest animal known to have ever lived, up to about 30 m long and 150 tonnes.",
+      "It eats almost nothing but krill, up to several tonnes of them a day.",
+      "Its calls are among the loudest made by any animal and can carry for many kilometres underwater.",
+      "Like all whales, it breathes air and has to come to the surface."
+    ]
+  },
+  {
+    id: "emperor-penguin", name: "Emperor penguin", group: "Bird",
+    habitat: "Antarctica",
+    stat: "500+ m", statLabel: "dive depth, deeper than any other bird",
+    facts: [
+      "The tallest and heaviest penguin, standing about 1.1 m tall.",
+      "It can dive deeper than 500 m and stay under for over 20 minutes.",
+      "Males balance the single egg on their feet for about two months through the Antarctic winter, while the females feed at sea.",
+      "Colonies huddle together and rotate positions so no one stays on the cold outer edge."
+    ]
+  },
+  {
+    id: "giraffe", name: "Giraffe", group: "Mammal",
+    habitat: "African savanna",
+    stat: "7 neck bones", statLabel: "the same number as a human",
+    facts: [
+      "The giraffe is the tallest land animal, reaching about 5.5 m.",
+      "Its neck has just seven bones, the same as ours, but each one is far longer.",
+      "A calf can stand within about an hour of being born.",
+      "The tongue is dark and around 45 cm long, ideal for pulling leaves off thorny trees."
+    ]
+  },
+  {
+    id: "honey-bee", name: "Honey bee", group: "Insect",
+    habitat: "Meadows, orchards, and gardens worldwide",
+    stat: "1/12 tsp", statLabel: "of honey in a worker's whole life",
+    facts: [
+      "One worker bee makes only about one-twelfth of a teaspoon of honey in her lifetime.",
+      "A \"waggle dance\" tells nest mates which direction and how far to fly to find flowers.",
+      "A single hive can hold tens of thousands of bees but only one queen.",
+      "Their wings beat roughly 200 times a second, which creates the buzz."
+    ]
+  },
+  {
+    id: "axolotl", name: "Axolotl", group: "Amphibian",
+    habitat: "Canals and lakes near Mexico City",
+    stat: "Regrows limbs", statLabel: "and parts of its heart and brain",
+    facts: [
+      "An axolotl can regrow legs, tails, and even parts of its heart, spinal cord, and brain.",
+      "It keeps its feathery outer gills and tail fin its whole life instead of growing up like most amphibians.",
+      "In the wild it lives only around Xochimilco in Mexico, and it is critically endangered.",
+      "Wild axolotls are mostly dark. The pink and white ones are usually seen in captivity."
+    ]
+  },
+  {
+    id: "koala", name: "Koala", group: "Mammal",
+    habitat: "Eucalyptus forests, eastern Australia",
+    stat: "18–22 h", statLabel: "of sleep a day",
+    facts: [
+      "A koala is a marsupial, not a bear. Its baby, called a joey, grows up in the mother's pouch.",
+      "Eucalyptus leaves give little energy, so koalas sleep 18 to 22 hours a day.",
+      "Koala fingerprints are remarkably similar to human ones.",
+      "Eucalyptus is nearly their whole diet, and the leaves also give them most of their water."
+    ]
+  },
+  {
+    id: "peregrine-falcon", name: "Peregrine falcon", group: "Bird",
+    habitat: "Every continent except Antarctica",
+    stat: "300+ km/h", statLabel: "in a dive, the fastest animal on Earth",
+    facts: [
+      "In a hunting dive, called a stoop, the peregrine passes 300 km/h, making it the fastest animal.",
+      "It hunts other birds, striking them in midair.",
+      "It nests on cliff ledges and also on tall city buildings.",
+      "Pesticides nearly wiped it out in the mid-1900s, and it has since made a strong comeback."
+    ]
+  },
+  {
+    id: "dolphin", name: "Bottlenose dolphin", group: "Mammal",
+    habitat: "Warm and temperate seas worldwide",
+    stat: "Own name", statLabel: "a signature whistle for each dolphin",
+    facts: [
+      "Each dolphin develops a signature whistle that works like a name, and others copy it to call that dolphin.",
+      "It sleeps with half its brain at a time, so it can keep surfacing to breathe.",
+      "It finds fish with echolocation, sending out clicks and listening for the echoes.",
+      "Dolphins live in groups called pods."
+    ]
+  },
+  {
+    id: "owl", name: "Owl", group: "Bird",
+    habitat: "Every continent except Antarctica",
+    stat: "270°", statLabel: "how far its head can turn",
+    facts: [
+      "An owl can turn its head up to about 270 degrees, because its eyes are fixed in place.",
+      "It has 14 neck bones, twice as many as a human.",
+      "Soft edges on its wing feathers let it fly almost silently.",
+      "Many owls hunt at night, using sharp hearing as much as sight."
+    ]
+  },
+  {
+    id: "sloth", name: "Three-toed sloth", group: "Mammal",
+    habitat: "Rainforests of Central and South America",
+    stat: "Once a week", statLabel: "it climbs down from the trees to go to the toilet",
+    facts: [
+      "Sloths spend almost their whole lives in trees and come down to the ground only about once a week.",
+      "Algae can grow in their fur, giving it a green tint that helps them blend in with the leaves.",
+      "Digesting a meal of leaves can take a week or more, which is why they move slowly to save energy.",
+      "Despite their slow pace on land, sloths are surprisingly good swimmers."
+    ]
+  },
+  {
+    id: "polar-bear", name: "Polar bear", group: "Mammal",
+    habitat: "Sea ice and coasts of the Arctic",
+    stat: "Black skin", statLabel: "under fur that only looks white",
+    facts: [
+      "A polar bear's skin is black. Its fur isn't white either: each hair is colorless and scatters light, which makes it look white.",
+      "It is one of the largest land carnivores, with big males weighing several hundred kilograms.",
+      "It is a strong swimmer and can cover long distances between patches of ice.",
+      "Cubs are born in snow dens in winter and weigh less than a kilogram."
+    ]
+  },
+  {
+    id: "kangaroo", name: "Red kangaroo", group: "Mammal",
+    habitat: "Dry plains and deserts of Australia",
+    stat: "60 km/h", statLabel: "hopping speed in short bursts",
+    facts: [
+      "The red kangaroo is the largest kangaroo and the largest marsupial. Big males can stand taller than 1.5 m.",
+      "It can hop at about 60 km/h in short bursts.",
+      "A newborn joey is about the size of a jellybean and crawls into its mother's pouch to keep growing.",
+      "A group of kangaroos is called a mob."
+    ]
+  },
+  {
+    id: "panda", name: "Giant panda", group: "Mammal",
+    habitat: "Mountain forests of central China",
+    stat: "12+ hours", statLabel: "a day spent eating bamboo",
+    facts: [
+      "A giant panda spends around 12 to 14 hours a day eating, almost entirely bamboo.",
+      "A newborn cub weighs only about 100 grams, tiny compared with its mother.",
+      "An enlarged wrist bone works like an extra thumb and helps it grip bamboo stems.",
+      "Its status was improved from endangered to vulnerable in 2016, thanks to conservation work."
+    ]
+  },
+  {
+    id: "sea-otter", name: "Sea otter", group: "Mammal",
+    habitat: "Coastal waters of the North Pacific",
+    stat: "Densest fur", statLabel: "of any animal, up to a million hairs per square inch",
+    facts: [
+      "A sea otter has the densest fur of any animal, which keeps it warm because it has little blubber.",
+      "It floats on its back and uses rocks to crack open shellfish.",
+      "Loose skin under each front leg works as a pocket for food and a favorite rock.",
+      "Otters rest in groups called rafts, sometimes wrapped in kelp so they don't drift apart."
+    ]
+  },
+  {
+    id: "camel", name: "Dromedary camel", group: "Mammal",
+    habitat: "Deserts of North Africa and the Middle East",
+    stat: "Fat, not water", statLabel: "is what a camel's hump stores",
+    facts: [
+      "The hump stores fat that the camel can use as energy, not water.",
+      "A very thirsty camel can drink more than 100 litres in a single drinking session.",
+      "Long eyelashes and nostrils that can close keep out blowing sand.",
+      "The dromedary has one hump. Its relative, the Bactrian camel, has two."
+    ]
+  },
+  {
+    id: "hummingbird", name: "Hummingbird", group: "Bird",
+    habitat: "Forests, gardens, and mountains of the Americas",
+    stat: "50+ beats", statLabel: "of its wings every second",
+    facts: [
+      "Many hummingbirds beat their wings more than 50 times a second, which lets them hover in place.",
+      "Hummingbirds can fly backwards, which most birds cannot do.",
+      "A hummingbird's heart can beat more than 1,000 times a minute when it is active.",
+      "On cold nights, many species slow their body down into a sleep-like state called torpor to save energy."
+    ]
+  },
+  {
+    id: "arctic-tern", name: "Arctic tern", group: "Bird",
+    habitat: "Nests in the Arctic, winters near Antarctica",
+    stat: "70,000 km", statLabel: "round trip, the longest migration known",
+    facts: [
+      "The Arctic tern flies from the Arctic to the Antarctic and back each year, a round trip of more than 70,000 km.",
+      "It chases summer at both ends of the world, so it sees more daylight than almost any other animal.",
+      "It can live for around 30 years, which adds up to a lot of flying.",
+      "It nests on the ground and will dive at intruders, including people, to defend its eggs."
+    ]
+  },
+  {
+    id: "monarch", name: "Monarch butterfly", group: "Insect",
+    habitat: "Meadows and forests of North America",
+    stat: "4,000 km", statLabel: "migration to Mexico for eastern monarchs",
+    facts: [
+      "Eastern monarchs fly up to about 4,000 km to spend the winter in the forests of central Mexico.",
+      "No single butterfly makes the whole round trip. It takes several generations to complete the cycle.",
+      "Caterpillars eat only milkweed, which makes them toxic to many predators.",
+      "The bright orange wings act as a warning that the butterfly doesn't taste good."
+    ]
+  },
+  {
+    id: "chameleon", name: "Chameleon", group: "Reptile",
+    habitat: "Forests and savannas, mostly Africa and Madagascar",
+    stat: "2 directions", statLabel: "at once, thanks to independent eyes",
+    facts: [
+      "A chameleon's eyes swivel independently, so it can look in two directions at the same time.",
+      "Many species can shoot out their tongue in a fraction of a second to catch insects.",
+      "Color changes are used mostly to send signals and manage body temperature, not just to hide.",
+      "Its feet have two groups of toes that grip branches like pincers."
+    ]
+  },
+  {
+    id: "komodo", name: "Komodo dragon", group: "Reptile",
+    habitat: "A few islands in Indonesia",
+    stat: "3 m", statLabel: "long, the largest living lizard",
+    facts: [
+      "The Komodo dragon is the largest living lizard, growing up to about 3 m long.",
+      "It has venom glands in its lower jaw, and it also relies on a powerful bite and sharp teeth.",
+      "It uses its forked tongue to pick up scents, and can find carrion from far away.",
+      "Females have been known to produce young without mating."
+    ]
+  },
+  {
+    id: "mantis-shrimp", name: "Peacock mantis shrimp", group: "Crustacean",
+    habitat: "Shallow tropical seas of the Indo-Pacific",
+    stat: "80 km/h", statLabel: "punch speed, among the fastest in nature",
+    facts: [
+      "It strikes with club-like arms at about 80 km/h, one of the fastest punches in the animal world.",
+      "The punch creates bubbles that collapse with a shockwave, which can stun prey even if the blow misses.",
+      "Its eyes have up to 16 types of color receptors. Humans have three.",
+      "It lives in burrows and can smash through snail shells and crab claws."
+    ]
+  }
+];
+
+$("#hero-title").textContent = "Meet " + ANIMALS.length + " remarkable animals.";
+
+ANIMALS.forEach(function (a) {
+  a.filter = a.group === "Mammal" ? "mammals" : a.group === "Bird" ? "birds" : "other";
+});
+
+const QUESTIONS = [
+  { q: "How many hearts does an octopus have?",
+    options: ["One", "Two", "Three", "Four"], answer: "Three",
+    why: "Two hearts pump blood through the gills and a third serves the rest of the body." },
+  { q: "Which land mammal has the longest pregnancy?",
+    options: ["African elephant", "Giraffe", "Cheetah", "Koala"], answer: "African elephant",
+    why: "An elephant is pregnant for about 22 months." },
+  { q: "Which of these is the fastest land animal?",
+    options: ["Cheetah", "Peregrine falcon", "Bottlenose dolphin", "Giraffe"], answer: "Cheetah",
+    why: "A cheetah reaches about 100 km/h. The peregrine falcon is faster, but it flies." },
+  { q: "Which animal is the fastest on Earth?",
+    options: ["Cheetah", "Peregrine falcon", "Owl", "Emperor penguin"], answer: "Peregrine falcon",
+    why: "In a dive, a peregrine falcon passes 300 km/h." },
+  { q: "How many bones are in a giraffe's neck?",
+    options: ["Five", "Seven", "Fourteen", "Twenty"], answer: "Seven",
+    why: "That's the same number as a human neck, but each giraffe bone is much longer." },
+  { q: "What is the largest animal known to have ever lived?",
+    options: ["African elephant", "Giraffe", "Blue whale", "Octopus"], answer: "Blue whale",
+    why: "A blue whale can reach about 30 m long and 150 tonnes." },
+  { q: "What kind of animal is a koala?",
+    options: ["A small bear", "A marsupial", "A rodent", "A primate"], answer: "A marsupial",
+    why: "Koalas carry their young in a pouch, like kangaroos." },
+  { q: "Who keeps the egg warm on an emperor penguin's feet?",
+    options: ["The father", "The mother", "Whichever parent is closer", "Other penguins in the colony"], answer: "The father",
+    why: "Males hold the egg for about two months through winter while the females feed at sea." },
+  { q: "How long does a koala sleep each day?",
+    options: ["4 to 6 hours", "8 to 10 hours", "12 to 14 hours", "18 to 22 hours"], answer: "18 to 22 hours",
+    why: "Eucalyptus leaves give little energy, so koalas rest most of the day." },
+  { q: "Which animal can regrow limbs and even parts of its brain?",
+    options: ["Axolotl", "Koala", "Honey bee", "Owl"], answer: "Axolotl",
+    why: "Axolotls can also regrow parts of their heart and spinal cord." },
+  { q: "What works like a name for a bottlenose dolphin?",
+    options: ["A signature whistle", "A spot pattern", "A fin shape", "A scent"], answer: "A signature whistle",
+    why: "Each dolphin develops its own whistle, and others copy it to call that dolphin." },
+  { q: "How far can an owl turn its head?",
+    options: ["About 90°", "About 180°", "About 270°", "A full 360°"], answer: "About 270°",
+    why: "Its eyes are fixed in place, so it turns its head instead." },
+  { q: "How does a honey bee tell others where the flowers are?",
+    options: ["A waggle dance", "A loud call", "Following the queen", "Leaving trails on the ground"], answer: "A waggle dance",
+    why: "The dance shows the direction and distance to the flowers." },
+  { q: "What can't a cheetah do?",
+    options: ["Purr", "Roar", "Sprint", "Chirp"], answer: "Roar",
+    why: "Cheetahs purr and chirp, but they can't roar like lions." },
+  { q: "What does a blue whale mostly eat?",
+    options: ["Krill", "Large fish", "Seals", "Squid"], answer: "Krill",
+    why: "It eats up to several tonnes of these tiny shrimp-like animals a day." },
+  { q: "How deep can an emperor penguin dive?",
+    options: ["About 5 m", "About 50 m", "About 150 m", "More than 500 m"], answer: "More than 500 m",
+    why: "That's deeper than any other bird." },
+  { q: "How often does a sloth usually come down from the trees?",
+    options: ["Every day", "About once a week", "Once a month", "Never"], answer: "About once a week",
+    why: "It climbs down to go to the toilet, then heads straight back up." },
+  { q: "What color is a polar bear's skin?",
+    options: ["White", "Pink", "Black", "Brown"], answer: "Black",
+    why: "The fur only looks white because each colorless hair scatters light." },
+  { q: "What is a group of kangaroos called?",
+    options: ["A mob", "A pod", "A swarm", "A flock"], answer: "A mob",
+    why: "Kangaroos live in groups called mobs." },
+  { q: "What does a giant panda eat almost entirely?",
+    options: ["Bamboo", "Fish", "Fruit", "Honey"], answer: "Bamboo",
+    why: "A panda spends around 12 to 14 hours a day eating it." },
+  { q: "What is special about a chameleon's eyes?",
+    options: ["They move independently", "They glow in the dark", "They can't move at all", "They face backwards"], answer: "They move independently",
+    why: "It can look in two directions at the same time." },
+  { q: "What does a sea otter use rocks for?",
+    options: ["Cracking open shellfish", "Building dens", "Marking territory", "Digging burrows"], answer: "Cracking open shellfish",
+    why: "It floats on its back and hammers shellfish open on a rock." },
+  { q: "Which of these birds can fly backwards?",
+    options: ["Hummingbird", "Owl", "Peregrine falcon", "Emperor penguin"], answer: "Hummingbird",
+    why: "Its fast-beating wings also let it hover in place." },
+  { q: "Which bird flies from the Arctic to the Antarctic and back every year?",
+    options: ["Arctic tern", "Emperor penguin", "Owl", "Peregrine falcon"], answer: "Arctic tern",
+    why: "Its round trip is more than 70,000 km, the longest migration known." },
+  { q: "What does a camel's hump store?",
+    options: ["Fat", "Water", "Air", "Milk"], answer: "Fat",
+    why: "The fat can be used as energy when food is scarce." },
+  { q: "What do monarch caterpillars eat?",
+    options: ["Milkweed", "Grass", "Oak leaves", "Nectar"], answer: "Milkweed",
+    why: "Milkweed makes them toxic to many predators." },
+  { q: "What is the largest living lizard?",
+    options: ["Komodo dragon", "Chameleon", "Green iguana", "Gila monster"], answer: "Komodo dragon",
+    why: "It can grow up to about 3 m long." },
+  { q: "Which animal's punch makes bubbles that collapse with a shockwave?",
+    options: ["Peacock mantis shrimp", "Octopus", "Cheetah", "Honey bee"], answer: "Peacock mantis shrimp",
+    why: "The strike is fast enough to stun prey even when it misses." }
+];
+
+const QUIZ_LENGTH = 10;
+const BEST_KEY = "animal-quiz-best";
+
+/* ---------- Helpers ---------- */
+function $(selector, root) { return (root || document).querySelector(selector); }
+
+function el(tag, attrs) {
+  const node = document.createElement(tag);
+  const props = attrs || {};
+  Object.keys(props).forEach(function (key) {
+    const value = props[key];
+    if (value === null || value === undefined || value === false) return;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.slice(0, 2) === "on") node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? "" : value);
+  });
+  for (let i = 2; i < arguments.length; i++) {
+    const kids = [].concat(arguments[i]);
+    kids.forEach(function (kid) { if (kid !== null && kid !== undefined) node.append(kid); });
+  }
+  return node;
+}
+
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+function byId(id) { return ANIMALS.find(function (a) { return a.id === id; }); }
+
+/* ---------- Footer year and theme ---------- */
+$("#year").textContent = new Date().getFullYear();
+
 const root = document.documentElement;
-const toggle = document.getElementById("theme-toggle");
+const themeToggle = $("#theme-toggle");
 
-function saveTheme(value) {
-  try { localStorage.setItem("theme", value); } catch { /* storage unavailable */ }
+function syncThemeLabel() {
+  const dark = root.getAttribute("data-theme") === "dark";
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
 }
+syncThemeLabel();
 
-function syncLabel() {
-  const isDark = root.getAttribute("data-theme") === "dark";
-  toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-}
-
-syncLabel();
-
-toggle.addEventListener("click", () => {
+themeToggle.addEventListener("click", function () {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
-  saveTheme(next);
-  syncLabel();
+  try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
+  syncThemeLabel();
 });
-</script>
 
-<!-- Chat BEGIN -->
+/* ---------- Animal pop-up ---------- */
+const modal = $("#modal");
+
+function openAnimal(id) {
+  const a = byId(id);
+  if (!a) return;
+  $("#modal-type").textContent = a.group;
+  $("#modal-name").textContent = a.name;
+  $("#modal-habitat").textContent = a.habitat;
+  $("#modal-stat").textContent = a.stat;
+  $("#modal-stat-label").textContent = a.statLabel;
+  $("#modal-facts").replaceChildren.apply(
+    $("#modal-facts"),
+    a.facts.map(function (f) { return el("li", { text: f }); })
+  );
+  modal.scrollTop = 0;
+  modal.showModal();
+}
+
+$("#modal-close").addEventListener("click", function () { modal.close(); });
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) modal.close();
+});
+
+/* ---------- Animal grid ---------- */
+const grid = $("#animal-grid");
+const emptyNote = $("#empty");
+const countNote = $("#result-count");
+let activeFilter = "all";
+let query = "";
+
+function card(a) {
+  return el("li", {},
+    el("button", {
+      class: "animal-card", type: "button", "aria-haspopup": "dialog",
+      onclick: function () { openAnimal(a.id); }
+    },
+      el("span", { class: "card-type", text: a.group }),
+      el("span", { class: "card-name", text: a.name }),
+      el("span", { class: "card-stat", text: a.stat }),
+      el("span", { class: "card-stat-label", text: a.statLabel })
+    )
+  );
+}
+
+function renderAnimals() {
+  const q = query.trim().toLowerCase();
+  const list = ANIMALS.filter(function (a) {
+    return (activeFilter === "all" || a.filter === activeFilter) &&
+      (!q || a.name.toLowerCase().indexOf(q) !== -1);
+  });
+  grid.replaceChildren.apply(grid, list.map(card));
+  emptyNote.hidden = list.length > 0;
+  countNote.textContent = list.length === 0
+    ? ""
+    : "Showing " + list.length + " of " + ANIMALS.length + " animals";
+}
+
+document.querySelectorAll(".chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    activeFilter = chip.getAttribute("data-filter");
+    document.querySelectorAll(".chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c === chip));
+    });
+    renderAnimals();
+  });
+});
+
+$("#search").addEventListener("input", function (event) {
+  query = event.target.value;
+  renderAnimals();
+});
+
+renderAnimals();
+
+/* ---------- Did you know ---------- */
+const ALL_FACTS = [];
+ANIMALS.forEach(function (a) {
+  a.facts.forEach(function (text) { ALL_FACTS.push({ id: a.id, name: a.name, text: text }); });
+});
+
+let lastFact = -1;
+let currentFactId = "octopus";
+
+function showFact() {
+  let i;
+  do { i = Math.floor(Math.random() * ALL_FACTS.length); } while (i === lastFact);
+  lastFact = i;
+  const f = ALL_FACTS[i];
+  currentFactId = f.id;
+  $("#fact-animal").textContent = f.name;
+  $("#fact-text").textContent = f.text;
+  $("#fact-more").textContent = "Read more about the " + f.name.toLowerCase();
+}
+
+$("#fact-next").addEventListener("click", showFact);
+$("#fact-more").addEventListener("click", function () { openAnimal(currentFactId); });
+showFact();
+
+/* ---------- Quiz ---------- */
+const quizBody = $("#quiz-body");
+let state = null;
+
+function getBest() {
+  try {
+    const raw = localStorage.getItem(BEST_KEY);
+    return raw === null ? null : Number(raw);
+  } catch (e) { return null; }
+}
+
+function setBest(score) {
+  try { localStorage.setItem(BEST_KEY, String(score)); } catch (e) { /* storage unavailable */ }
+}
+
+function showStart() {
+  const best = getBest();
+  quizBody.replaceChildren(
+    el("div", { class: "quiz-start" },
+      el("h3", { text: "Test what you remember" }),
+      el("p", { class: "quiz-lead", text: QUIZ_LENGTH + " questions, picked at random each time. Choose an answer to see why it's right." }),
+      best !== null ? el("p", { class: "quiz-best", text: "Your best score: " + best + " out of " + QUIZ_LENGTH }) : null,
+      el("button", { class: "btn btn-primary", type: "button", onclick: startQuiz, text: "Start quiz" })
+    )
+  );
+}
+
+function startQuiz() {
+  state = { questions: shuffle(QUESTIONS).slice(0, QUIZ_LENGTH), index: 0, score: 0, answered: false };
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = state.questions[state.index];
+  const total = state.questions.length;
+  const options = shuffle(q.options);
+  state.answered = false;
+
+  const heading = el("h3", { class: "quiz-q", id: "quiz-q", tabindex: "-1", text: q.q });
+  const feedback = el("div", { class: "feedback", role: "status", "aria-live": "polite" });
+  const next = el("button", {
+    class: "btn btn-primary", type: "button", hidden: true,
+    onclick: function () {
+      state.index += 1;
+      if (state.index < total) showQuestion(); else showResult();
+    },
+    text: state.index === total - 1 ? "See results" : "Next question"
+  });
+
+  const buttons = options.map(function (text, i) {
+    const mark = el("span", { class: "opt-mark", "aria-hidden": "true", text: String.fromCharCode(65 + i) });
+    const button = el("button", {
+      class: "opt", type: "button",
+      onclick: function () { answer(button, text, q, buttons, feedback, next); }
+    }, mark, el("span", { text: text }));
+    button._mark = mark;
+    button._text = text;
+    return button;
+  });
+
+  quizBody.replaceChildren(
+    el("div", { class: "quiz-meta" },
+      el("span", { text: "Question " + (state.index + 1) + " of " + total }),
+      el("span", { text: "Score: " + state.score })
+    ),
+    el("div", { class: "quiz-bar", "aria-hidden": "true" },
+      el("i", { style: "width:" + (state.index / total * 100) + "%" })
+    ),
+    heading,
+    el("div", { class: "options", role: "group", "aria-labelledby": "quiz-q" }, buttons),
+    feedback,
+    next
+  );
+  heading.focus({ preventScroll: true });
+}
+
+function answer(chosen, text, q, buttons, feedback, next) {
+  if (state.answered) return;
+  state.answered = true;
+  const correct = text === q.answer;
+  if (correct) state.score += 1;
+
+  buttons.forEach(function (b) {
+    b.disabled = true;
+    if (b._text === q.answer) {
+      b.classList.add("is-correct");
+      b._mark.textContent = "✓";
+      b.append(el("span", { class: "sr-only", text: " (correct answer)" }));
+    } else if (b === chosen) {
+      b.classList.add("is-wrong");
+      b._mark.textContent = "✗";
+      b.append(el("span", { class: "sr-only", text: " (your answer, incorrect)" }));
+    } else {
+      b.classList.add("is-dim");
+    }
+  });
+
+  feedback.replaceChildren(
+    el("strong", { text: correct ? "Correct!" : "Not quite. The answer is " + q.answer + "." }),
+    el("span", { text: q.why })
+  );
+  next.hidden = false;
+  next.focus({ preventScroll: true });
+}
+
+function showResult() {
+  const total = state.questions.length;
+  const score = state.score;
+  const previousBest = getBest();
+  const isNewBest = previousBest === null || score > previousBest;
+  if (isNewBest) setBest(score);
+
+  let message;
+  if (score === total) message = "Perfect score. You know your animals.";
+  else if (score >= total * 0.8) message = "Great work. Only a couple slipped by.";
+  else if (score >= total * 0.5) message = "A solid start. Look through the animals again and try for a higher score.";
+  else message = "There's plenty left to discover. Read through the animals and give it another go.";
+
+  const heading = el("h3", { tabindex: "-1", id: "quiz-result-title", text: "Your result" });
+  quizBody.replaceChildren(
+    el("div", { class: "quiz-result" },
+      heading,
+      el("p", { class: "quiz-score", text: score + "/" + total }),
+      el("p", { class: "quiz-lead", text: message }),
+      isNewBest && previousBest !== null ? el("p", { class: "quiz-best", text: "New best score!" }) : null,
+      el("div", { class: "quiz-actions" },
+        el("button", { class: "btn btn-primary", type: "button", onclick: startQuiz, text: "Play again" }),
+        el("a", { class: "btn btn-ghost", href: "#animals", text: "Review the animals" })
+      )
+    )
+  );
+  heading.focus({ preventScroll: true });
+}
+
+showStart();
+  </script>
+
+  <!-- Chat BEGIN -->
             <script>var APNW={s:{"id":"VlFKVA8ECls","src":"https:\/\/s022-067.apntelecom.co"}};
             (function(d,e,s){if(d.getElementById("apn-w"))return;a=d.createElement(e);m=d.getElementsByTagName(e)[0];a.async=1;a.id="apn-w";a.src=s;m.parentNode.insertBefore(a,m)})
             (document,"script","https://s022-067.apntelecom.co/chat/js/widget.js?v=62be9273");</script>
